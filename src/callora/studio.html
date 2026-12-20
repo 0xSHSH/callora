@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Callora · Call studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f6f5;--card:white;--ink:#152924;--mut:#60736e;--line:#dfe6e3;--green:#007959;--shade:#e5f5ec;--dark:#064f40;--mint:#bcf891;--shadow:0 3px 6px #182e2604,0 8px 25px #182e2604}
+:root.night{color-scheme:dark;--paper:#0a1715;--card:#122421;--ink:#f2faf6;--mut:#9eb8b0;--line:#2d4741;--green:#87edbc;--shade:#204136;--dark:#b0ffd2}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,.btn,.brand,nav,header>div,.row,.title,.tag{display:flex;align-items:center;gap:9px}
+button,.btn{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;justify-content:center;text-decoration:none;color:inherit;transition:.16s}
+button:hover,.btn:hover{border-color:var(--green);color:var(--green)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #5aba92;outline-offset:3px}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header>div,main{width:min(1120px,91%);margin:auto}
+header>div{height:76px;justify-content:space-between}
+.brand{font-size:25px;letter-spacing:-1.3px;font-weight:750}
+.brand svg{width:37px;height:37px;padding:6px;background:#006b50;color:#c4ff98;border-radius:12px;stroke-width:2.5}
+nav{height:100%;gap:24px}
+nav button{height:100%;padding:0 6px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);background:none}
+nav button:hover{border-color:transparent}
+nav button[aria-current]{border-color:var(--green);color:var(--green)}
+#count{border-radius:6px;font-size:12px;background:var(--paper);padding:1px 6px}
+.tag{color:var(--mut);font-size:13px}.tag svg{width:15px}
+.icon{padding:9px;border-radius:50%}
+.row{justify-content:space-between}
+main{padding:40px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.9px;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.65px}h3{font-size:16px}
+p,small,.muted{color:var(--mut)}small{font-size:13px}
+.intro{margin-bottom:27px}.intro p{margin-top:7px}
+.layout{display:grid;grid-template-columns:1.57fr 1fr;gap:24px;align-items:start}
+.card,dialog{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:28px;box-shadow:var(--shadow)}
+.title{gap:12px;margin-bottom:22px}
+.title svg{width:34px;height:34px;background:var(--shade);color:var(--green);padding:8px;border-radius:10px}
+label,.label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+label small{font-weight:400;margin-left:6px}
+input,textarea,select{border:1px solid var(--line);background:var(--card);border-radius:11px;width:100%;padding:13px 14px;outline:none}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--shade)}
+::placeholder{color:var(--mut);opacity:.79}
+textarea{resize:vertical;display:block;min-height:88px}
+#goal{height:117px;padding-bottom:27px}
+.field{position:relative}.field svg{position:absolute;top:16px;left:16px;color:var(--mut)}.field input{padding-left:45px}
+#length{position:absolute;right:15px;bottom:8px;background:var(--card);font-size:12px}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{font-size:13px;font-weight:500;border-radius:20px;padding:7px 12px;gap:6px}
+.chips svg{color:var(--green);width:15px;height:15px}
+.chips button:hover,.chips button.selected{background:var(--shade);color:var(--dark);border-color:var(--shade)}
+.duration{border-top:1px solid var(--line);margin-top:23px;padding-top:22px;flex-wrap:wrap}
+.duration label{margin:0;display:flex;align-items:center;gap:8px}
+.segments{display:flex;gap:3px;background:var(--paper);padding:4px;border-radius:10px}
+.segments button{padding:7px 14px;border:none;color:var(--mut);background:transparent;font-size:13px;border-radius:7px}
+.segments .selected{color:var(--green);background:var(--card);box-shadow:0 1px 5px #143b3220}
+aside{display:grid;gap:20px}
+.voice{background:radial-gradient(ellipse at 80% 35%,#11634e,transparent 65%),linear-gradient(120deg,#0a312c,#0b4237);border-radius:21px;padding:25px;color:#fff;position:relative;overflow:hidden}
+.voice:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#9feabc40 .85px,transparent .95px);background-size:15px 15px;mask-image:linear-gradient(transparent,#000 45%,transparent);pointer-events:none}
+.voice .row{position:relative}
+.voice strong{font-size:12px;letter-spacing:1.65px;color:#d2efe4}
+.voice .icon{color:#ebfff6;background:#ffffff10;border-color:#ffffff32}
+#wave{width:calc(100% + 50px);margin:1px -25px;display:block;height:118px;stroke:none}
+.voice select{width:auto;max-width:100%;background:#ffffff12;border-color:#ffffff38;font-size:14px;padding:9px;color:#fff}
+.voice option{background:#133d35}
+.voice h2{font-size:25px;letter-spacing:-.9px}.voice small{color:#b8d8cf}
+.summary{padding:25px}
+.summary .row{padding:13px 0;font-size:14px;border-bottom:1px solid var(--line);gap:15px}
+.summary .row span{display:flex;align-items:center;color:var(--mut);gap:9px}
+.summary .row b{max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.primary,.btn.primary{background:#007655;border-color:#007655;color:white;padding:14px 18px}
+.primary:hover,.btn.primary:hover{background:#005a44;color:white}
+.summary .primary{width:100%;margin:22px 0 12px;font-size:15px}
+.summary p{text-align:center;font-size:12.5px}
+dialog{color:var(--ink);width:min(490px,94%);max-height:88dvh}
+dialog::backdrop{background:#061d19a3;backdrop-filter:blur(4px)}
+dialog p{margin:12px 0;overflow-wrap:anywhere}
+dialog .row{gap:14px}dialog h3{margin-top:19px}dialog .primary{margin-top:18px;width:100%}
+pre{white-space:pre-wrap;background:var(--paper);padding:14px;border-radius:10px;overflow-wrap:anywhere}
+.draft{padding:12px 0;border-bottom:1px solid var(--line)}
+.draft button:first-child{display:block;text-align:left;border:0;padding:8px;flex:1;min-width:0;overflow-wrap:anywhere}
+.draft small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142f29;color:white;padding:12px 22px;border-radius:12px;width:max-content;max-width:94%;z-index:3}
+#toast:empty{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.tag{display:none}nav{gap:12px}main{max-width:660px}aside{gap:18px}}
+@media(max-width:630px){header>div{height:auto;flex-wrap:wrap;padding-top:14px}.brand{font-size:22px}nav{order:3;width:100%;height:50px;justify-content:space-between;gap:2px}nav button{font-size:13px;padding:0 3px;gap:5px}.intro{align-items:flex-start;position:relative;margin-bottom:20px}.intro p{font-size:14px;margin-top:12px}.intro>button{position:absolute;right:0;top:0;padding:8px;font-size:13px}.card,dialog{padding:18px}main{padding:25px 0}.chips{gap:5px}.chips button{font-size:12px;padding:7px 9px}.segments{width:100%}.segments button{flex:1;padding:8px 3px}.layout{gap:16px;grid-template-columns:minmax(0,1fr)}aside{min-width:0;grid-template-columns:minmax(0,1fr)}.voice{padding:19px}.voice h2{font-size:22px}input,textarea,select{font-size:16px}}
+</style></head>
+<body>
+<header><div>
+<div class="brand"><i data-i="wave"></i>Callora</div>
+<nav><button id="studio" aria-current="page"><i data-i="grid"></i>Studio</button><button id="drafts"><i data-i="folder"></i>Drafts <span id="count">0</span></button><button id="setup"><i data-i="settings"></i>Setup</button></nav>
+<div class="row" style="gap:20px"><span class="tag"><i data-i="lock"></i>Local only</span><button class="icon" id="theme" aria-label="Toggle dark mode"><i data-i="moon"></i></button></div>
+</div></header>
+<main>
+<div class="intro row"><div><h1>Call studio</h1><p>Plan a call for your AI voice assistant.</p></div><button id="save"><i data-i="save"></i>Save draft</button></div>
+<div class="layout">
+<section class="card">
+<div class="title"><i data-i="phone"></i><h2>Call details</h2><button style="margin-left:auto;border:0;color:var(--mut);padding:6px" id="clear"><i data-i="reset"></i>Reset</button></div>
+<label for="target">Who to call</label>
+<div class="field"><i data-i="user"></i><input id="target" required maxlength="100" autocomplete="off" placeholder="Contact name or phone number"></div>
+<label for="goal">Call goal</label>
+<div class="field"><textarea id="goal" required maxlength="500" placeholder="What should the assistant accomplish?"></textarea><small id="length">0 / 500</small></div>
+<div class="chips"><button data-template="booking"><i data-i="calendar"></i>Booking</button><button data-template="hours"><i data-i="clock"></i>Opening hours</button><button data-template="order"><i data-i="box"></i>Order status</button></div>
+<label for="context">Extra context <small>Optional</small></label>
+<textarea id="context" maxlength="1000" placeholder="Add useful details, preferences or limits…"></textarea>
+<div class="row duration"><label id="duration"><i data-i="clock"></i>Time limit</label><div class="segments" role="group" aria-labelledby="duration"><button>2 min</button><button>5 min</button><button>10 min</button><button>15 min</button></div></div>
+</section>
+<aside>
+<section class="voice"><div class="row"><strong>VOICE ENGINE</strong><button id="info" class="icon" aria-label="Voice setup information"><i data-i="info"></i></button></div>
+<svg id="wave" viewBox="0 0 440 118" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="row"><div><h2 id="voiceName">Gemini Live</h2><small id="voiceNote">Google · Default voice</small></div>
+<select id="provider" aria-label="Voice provider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="local">Local</option><option value="pipeline">Custom</option></select></div></section>
+<section class="card summary"><h2>Call summary</h2>
+<div class="row"><span><i data-i="user"></i>Recipient</span><b id="who">Not set</b></div>
+<div class="row"><span><i data-i="clock"></i>Time limit</span><b id="time">5 minutes</b></div>
+<div class="row"><span><i data-i="mic"></i>Recording</span><b>Off</b></div>
+<div class="row"><span><i data-i="phone"></i>Dial via</span><b>Android SIM</b></div>
+<button class="primary" id="review">Review plan <i data-i="arrow"></i></button>
+<p>You confirm in the terminal before dialing.</p>
+</section></aside></div></main>
+<dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id)
+const paths={
+ wave:'M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ folder:'M2 6Q2 4 4 4h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z',
+ settings:'M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6m8 4v6',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+ sun:'M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-8h8v8',
+ phone:'M6 3H4Q2 3 3 8q3 11 14 13 4 1 4-1v-4l-5-2-2 2q-4-2-6-6l2-2-2-5z',
+ reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+ user:'M16 8a4 4 0 1 0-8 0 4 4 0 0 0 8 0M4 21a8 6 0 0 1 16 0',
+ calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+ clock:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M12 6v6l4 2',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5',
+ info:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M12 11v6m0-10v.5',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',
+ arrow:'M4 12h16m-6-6 6 6-6 6',x:'M6 6l12 12M18 6 6 18'
+}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
+const wave=$('wave')
+for(let x=0;x<441;x+=4){
+ const peak=(c,w)=>Math.exp(-(((x-c)/w)**2))
+ const h=1.5+(10*peak(65,24)+26*peak(133,33)+50*peak(202,32)+41*peak(258,35)+21*peak(326,35)+8*peak(390,20))*(.34+.66*Math.abs(Math.sin(x*.21)*Math.cos(x*.052)))
+ const bar=document.createElementNS(wave.namespaceURI,'rect')
+ for(const [k,v] of Object.entries({x,y:59-h,width:2.5,height:2*h,rx:1.3,fill:'hsl('+(165-90*peak(244,94))+',88%,74%)',opacity:.35+.65*peak(215,165)}))bar.setAttribute(k,v)
+ wave.append(bar)
+}
+const voices={gemini:['Gemini Live','Google'],openai:['Realtime','OpenAI'],grok:['Grok Voice','xAI'],local:['Local voice','Pipecat'],pipeline:['Pipeline','Pipecat']}
+const templates={booking:'Ask about available appointments this week. Confirm the time and price before booking.',hours:'Ask for opening hours this weekend and check whether an appointment is required.',order:'Check the current status of my order and ask for an estimated delivery date.'}
+let minutes=5,active=null,timer,url
+function notify(msg){clearTimeout(timer);$('toast').textContent=msg;timer=setTimeout(()=>$('toast').textContent='',2700)}
+function read(key,fallback){try{return JSON.parse(localStorage.getItem('callora.'+key))??fallback}catch{return fallback}}
+function store(key,data){try{localStorage.setItem('callora.'+key,JSON.stringify(data));return true}catch{notify('Browser storage unavailable. Export the plan instead.');return false}}
+function theme(n){document.documentElement.classList.toggle('night',n);$('theme').innerHTML=icon(n?'sun':'moon')}
+theme(read('night',false)===true)
+$('theme').onclick=()=>{const n=!document.documentElement.classList.contains('night');theme(n);store('night',n)}
+const plan=()=>({target:$('target').value.trim(),goal:$('goal').value.trim(),context:$('context').value.trim(),provider:$('provider').value,minutes})
+const buttons=document.querySelectorAll('.segments button')
+function refresh(){
+ const data=plan(),voice=voices[data.provider]
+ $('voiceName').textContent=voice[0]
+ $('voiceNote').textContent=voice[1]+' · Voice provider'
+ $('who').textContent=data.target||'Not set'
+ $('length').textContent=$('goal').value.length+' / 500'
+ $('time').textContent=minutes+' minutes'
+ buttons.forEach(b=>{const on=parseInt(b.textContent)===minutes;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)})
+ document.querySelectorAll('[data-template]').forEach(b=>b.classList.toggle('selected',data.goal===templates[b.dataset.template]))
+ for(const key of ['goal','target'])$(key).setCustomValidity('')
+}
+buttons.forEach(b=>b.onclick=()=>{minutes=parseInt(b.textContent);refresh()})
+document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{
+ if(plan().goal&&!Object.values(templates).includes(plan().goal)&&!confirm('Replace the current goal?'))return
+ $('goal').value=templates[b.dataset.template];refresh()
+})
+document.oninput=refresh
+$('provider').onchange=refresh
+function load(data,id=null){
+ for(const k of ['target','goal','context','provider'])$(k).value=data[k]
+ active=id;minutes=data.minutes;refresh();$('modal').close()
+}
+const blank={target:'',goal:'',context:'',provider:'gemini',minutes:5}
+let drafts=read('drafts',[])
+if(!Array.isArray(drafts))drafts=[]
+drafts=drafts.filter(d=>d?.data&&Object.hasOwn(voices,d.data.provider)&&[2,5,10,15].includes(d.data.minutes)&&['target','goal','context'].every(k=>typeof d.data[k]==='string'))
+function discard(){
+ const saved=drafts.find(d=>d.id===active)?.data||blank
+ return JSON.stringify(saved)===JSON.stringify(plan())||confirm('Discard unsaved changes?')
+}
+$('clear').onclick=()=>{if(discard())load(blank)}
+$('studio').onclick=()=>{$('modal').close();$('target').focus()}
+$('count').textContent=drafts.length
+function persist(list){
+ if(!store('drafts',list))return false
+ drafts=list;$('count').textContent=list.length;return true
+}
+$('save').onclick=()=>{
+ const data=plan()
+ if(!data.target&&!data.goal&&!data.context)return notify('Add a recipient or a goal first.')
+ const id=active??Date.now()
+ if(persist([{id,data},...drafts.filter(d=>d.id!==id)])){active=id;notify('Draft saved on this device')}
+}
+const modal=$('modal'),body=$('body')
+function show(title){$('heading').textContent=title;body.replaceChildren();if(!modal.open)modal.showModal()}
+function add(tag,text,parent=body){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+$('close').onclick=()=>modal.close()
+modal.onclose=()=>{if(url)URL.revokeObjectURL(url);url=null}
+$('drafts').onclick=function list(){
+ show('Saved drafts')
+ add('p',drafts.length?'Saved in this browser only. Choose a draft to edit it.':'No saved drafts yet. Use Save draft to keep a plan in this browser.')
+ for(const {id,data} of drafts){
+  const row=add('div','');row.className='row draft'
+  const open=add('button',data.target||'Untitled',row)
+  add('small',data.goal||'No goal yet',open)
+  open.onclick=()=>{if(discard())load(data,id)}
+  add('button','Delete',row).onclick=()=>{if(confirm('Delete this saved draft?')&&persist(drafts.filter(d=>d.id!==id))){if(active===id)active=null;list()}}
+ }
+}
+$('setup').onclick=$('info').onclick=()=>{
+ show('Set up Callora')
+ add('p','The planner works offline. Real calls require a computer, an Android 13+ phone and a SIM.')
+ add('h3','1. Install from the extracted folder')
+ add('pre','uv tool install .')
+ add('h3','2. Connect your phone and voice service')
+ add('pre','callora setup')
+ add('p','Select the same voice provider as your plan. Enter keys only in the local setup form. Grok, Local and Custom require optional packages listed in docs/usage.md.')
+ add('h3','3. Check your setup')
+ add('pre','callora status')
+ add('p','Review your plan, download it and run it in your terminal. Carrier and voice service charges may apply.')
+}
+$('review').onclick=()=>{
+ const data=plan()
+ for(const key of ['target','goal'])if(!data[key]){$(key).setCustomValidity('Please fill in this field.');$(key).reportValidity();return}
+ show('Review call plan')
+ add('h3',data.target).style.overflowWrap='anywhere'
+ add('p',voices[data.provider][0]+' · '+minutes+' minutes · Recording off')
+ add('h3','Goal');add('p',data.goal)
+ if(data.context){add('h3','Context');add('p',data.context)}
+ add('p','This file includes your call details in plain text. Run the command from its download folder and confirm the number before dialing. A local transcript is saved after the call.')
+ add('pre','callora run callora-plan.json')
+ const a=add('a','Download plan');a.className='btn primary'
+ url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.href=url;a.download='callora-plan.json'
+}
+refresh()
+</script></body></html>

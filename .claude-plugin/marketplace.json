@@ -1,0 +1,14 @@
+{
+  "name": "callora",
+  "description": "The callora plugin: AI phone calls from your own Android phone",
+  "owner": {
+    "name": "callora contributors"
+  },
+  "plugins": [
+    {
+      "name": "callora",
+      "source": "./claude-plugin",
+      "description": "Make real phone calls from your own Android phone and number, with a Gemini Live (free) or OpenAI Realtime voice agent"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "callora",
+  "version": "0.2.0",
+  "description": "Make real phone calls from your own Android phone and number, with a Gemini Live (free) or OpenAI Realtime voice agent. Needs the callora command-line tool.",
+  "license": "MIT",
+  "keywords": ["phone", "calls", "android", "voice"]
+}
